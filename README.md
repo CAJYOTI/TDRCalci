@@ -20,10 +20,14 @@ rebuilds a broken environment and moves to a free port if 8000 is taken. If Pyth
 installed, `run.bat` asks before installing it with winget for your user account.
 
 ```powershell
-.un.bat run        # start the Web UI
-.un.bat test       # offline tests
-.un.bat diagnose   # check the setup
-.un.bat repair     # reinstall dependencies
+.
+run.bat run        # start the Web UI
+.
+run.bat test       # offline tests
+.
+run.bat diagnose   # check the setup
+.
+run.bat repair     # reinstall dependencies
 ```
 
 ### Optional AI settings
