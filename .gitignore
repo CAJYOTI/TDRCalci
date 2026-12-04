@@ -1,0 +1,23 @@
+# project-preset:begin - managed by the installer; edit outside this block only
+# Agent tooling that is generated or per-machine, kept out of the public repository.
+.agent/
+.claude/skills/
+# Live per-machine agent action log (THR-50); delete this line to share it through git.
+ACTION_LOG.md
+# Local secrets: the gate expects these to be ignored (PRE-01).
+.env
+.env.*
+!.env.example
+# project-preset:end
+
+# Python & local environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+Thumbs.db
+
+# Launcher run logs
+logs/
