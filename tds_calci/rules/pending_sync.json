@@ -1,0 +1,66 @@
+{
+  "checked_at": "2026-12-03T22:38:27.750061+00:00",
+  "status": "up_to_date",
+  "tax_year": "2026-27",
+  "proposed_changes": [],
+  "rejected_changes": [],
+  "ai_notes": [
+    "AI (thinkingmachines/inkling-2-small) scanned itd_faq: 0 diff(s).",
+    "AI (thinkingmachines/inkling-2-small) scanned itd_tax_rates: 0 diff(s).",
+    "AI (thinkingmachines/inkling-2-small) scanned itd_withholding_rates: 0 diff(s)."
+  ],
+  "sources": [
+    {
+      "id": "itd_faq",
+      "name": "Income Tax Department - Tax Payments FAQ (IT Act 2025)",
+      "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tax-payments-faq",
+      "status": "ok",
+      "http_status": 200,
+      "signals": {
+        "last_reviewed_on_portal": null,
+        "sections_mentioned": [
+          "392",
+          "393",
+          "398",
+          "404",
+          "408",
+          "424",
+          "425"
+        ],
+        "interest_deduct_pct_detected": 1.0,
+        "interest_deposit_pct_detected": 1.5,
+        "content_length": 22495
+      }
+    },
+    {
+      "id": "itd_tax_rates",
+      "name": "Income Tax India - Tax Rates (AY 2025-26 & 2026-27)",
+      "url": "https://www.incometaxindia.gov.in/o/headless-delivery/v1.0/sites/20117/structured-contents/by-key/6105992?restrictFields=actions",
+      "status": "ok",
+      "http_status": 200,
+      "signals": {
+        "last_reviewed_on_portal": "2026-05-22",
+        "sections_mentioned": [],
+        "interest_deduct_pct_detected": null,
+        "interest_deposit_pct_detected": null,
+        "content_length": 20615,
+        "document_title": "​Tax Rates"
+      }
+    },
+    {
+      "id": "itd_withholding_rates",
+      "name": "Income Tax India - Withholding Tax Rates",
+      "url": "https://www.incometaxindia.gov.in/o/headless-delivery/v1.0/sites/20117/structured-contents/by-key/6105954?restrictFields=actions",
+      "status": "ok",
+      "http_status": 200,
+      "signals": {
+        "last_reviewed_on_portal": "2026-05-29",
+        "sections_mentioned": [],
+        "interest_deduct_pct_detected": null,
+        "interest_deposit_pct_detected": null,
+        "content_length": 7430,
+        "document_title": "​Withholding Tax Rates"
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+05:21:29 session 20261204-052129-b3cff2 TDSCalci args=[]
+05:21:29 == Getting ready
+05:21:29 [ OK ] Python 3.12.10 in .venv (.venv)
+05:21:29 [ OK ] dependencies up to date
+05:21:31 action run 
+05:21:32 preflight: ok
+05:21:32 [ OK ] preflight passed
+05:21:32 run id 20261204-052132-c20869
+05:21:32 == Serving TDSCalci at http://127.0.0.1:8000  (Ctrl+C to stop)
+05:21:32 $ F:\Carrer\Projects\TDSCalci\.venv\Scripts\python.exe -m tds_calci.cli serve --host 127.0.0.1 --port 8000
+05:29:37 [INFO] stopping (Ctrl+C)
+05:29:37 [FAIL] server stopped with exit 3221225786 - is port 8000 busy? try: ports
+05:29:39 == Serving TDSCalci at http://127.0.0.1:8000  (Ctrl+C to stop)
+05:29:39 $ F:\Carrer\Projects\TDSCalci\.venv\Scripts\python.exe -m tds_calci.cli serve --host 127.0.0.1 --port 8000
+05:29:41 [INFO] stopping (Ctrl+C)
+05:29:41 exit 0 after 490.3s

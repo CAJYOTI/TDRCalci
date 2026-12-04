@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dusk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="TDSCalci: TDS calculator under the Income-tax Act, 2025, with salary TDS, interest and late fee, bulk Excel processing and PAN, TAN and GSTIN checks." />
+  <title>TDS Calculator — Income-tax Act, 2025 (TY 2026–27)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%239a8cff'/%3E%3Cpath d='M7 9c9 0 9 3 18 3M7 15c9 0 9 9 18 9' stroke='%2315102f' stroke-width='3.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Wix+Madefor+Display:wght@500;600;700;800&family=Wix+Madefor+Text:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/app.css" />
+  <script>
+    // Paint se pehle saved theme lagao, taaki flash na ho.
+    try { document.documentElement.dataset.theme = localStorage.getItem("tdscalci-theme") || "dusk"; } catch (e) {}
+  </script>
+  <script type="module" src="/static/js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="appbar">
+    <div class="appbar-row">
+      <a class="brand" href="#tds">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M7 9c9 0 9 3 18 3M7 15c9 0 9 9 18 9" /></svg>
+        </span>
+        <span>
+          <span class="brand-name">TDSCalci</span>
+          <span class="brand-sub" id="meta-badge">Income-tax Act, 2025</span>
+        </span>
+      </a>
+      <div class="appbar-tools">
+        <button class="search-btn" type="button" id="open-palette" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="search-label">Find a section, e.g. 194J or rent</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <div class="themes" role="group" aria-label="Colour theme">
+          <button type="button" data-set-theme="daylight" aria-label="Daylight theme" title="Daylight"></button>
+          <button type="button" data-set-theme="dusk" aria-label="Dusk theme" title="Dusk"></button>
+          <button type="button" data-set-theme="cobalt" aria-label="Cobalt theme" title="Cobalt"></button>
+        </div>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Modules">
+      <span class="tab-ink" id="tab-ink" aria-hidden="true"></span>
+      <a href="#tds" data-tab="tds">Payments</a>
+      <a href="#salary" data-tab="salary">Salary</a>
+      <a href="#compliance" data-tab="compliance">Interest and fee</a>
+      <a href="#bulk" data-tab="bulk">Bulk Excel</a>
+      <a href="#validate" data-tab="validate">ID check</a>
+      <a href="#rules" data-tab="rules">Rate chart</a>
+      <a href="#sync" data-tab="sync">Rule sync</a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="head">
+      <div>
+        <h1 id="page-title">TDS on a payment</h1>
+        <p id="page-desc">Section 393 of the Income-tax Act, 2025.</p>
+      </div>
+      <div class="deadline" id="deadline" hidden></div>
+    </div>
+
+    <!-- Payments (non-salary) -->
+    <section class="panel" id="panel-tds" aria-labelledby="page-title">
+      <div class="workbench">
+        <form class="sheet composer" id="tds-form" novalidate>
+          <div class="field">
+            <span class="label" id="section-label">Nature of payment</span>
+            <button type="button" class="picker" id="section-picker" aria-labelledby="section-label section-picker" aria-haspopup="dialog">
+              <span class="picker-text">Loading rules…</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"/></svg>
+            </button>
+            <input type="hidden" id="tds-section" />
+          </div>
+
+          <div class="field">
+            <label for="tds-amount">Gross amount</label>
+            <div class="money-input big"><span>₹</span><input id="tds-amount" type="number" min="0" step="any" value="100000" inputmode="decimal" /></div>
+            <small class="words" data-words="tds-amount"></small>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="tds-gst">GST shown separately</label>
+              <div class="money-input"><span>₹</span><input id="tds-gst" type="number" min="0" step="any" value="0" inputmode="decimal" /></div>
+            </div>
+            <div class="field">
+              <label for="tds-ytd">Already paid this year</label>
+              <div class="money-input"><span>₹</span><input id="tds-ytd" type="number" min="0" step="any" value="0" inputmode="decimal" /></div>
+            </div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="tds-date">Credit or payment date</label>
+              <input id="tds-date" type="date" />
+              <small>Use whichever came first.</small>
+            </div>
+            <div class="field">
+              <label for="tds-ldc">Form 128 lower rate</label>
+              <div class="money-input suffix"><input id="tds-ldc" type="number" min="0" max="100" step="any" placeholder="Optional" inputmode="decimal" /><span>%</span></div>
+            </div>
+          </div>
+
+          <fieldset class="field">
+            <legend class="label">Payee</legend>
+            <div class="segmented" data-for="tds-payee">
+              <label><input type="radio" name="tds-payee" value="other" checked /><span>Company, firm or other</span></label>
+              <label><input type="radio" name="tds-payee" value="individual" /><span>Individual or HUF</span></label>
+            </div>
+          </fieldset>
+
+          <div class="switches">
+            <label class="switch"><input id="tds-pan" type="checkbox" checked /><i></i><span>Valid PAN available</span></label>
+            <label class="switch"><input id="tds-senior" type="checkbox" /><i></i><span>Payee is a senior citizen</span></label>
+            <label class="switch"><input id="tds-specified" type="checkbox" /><i></i><span>Specified person (virtual digital assets)</span></label>
+          </div>
+        </form>
+
+        <div class="stage-col">
+          <article class="sheet stage" id="tds-stage" aria-live="polite">
+            <p class="print-only" id="tds-print-head"></p>
+            <div class="alert" id="tds-err" role="alert" hidden></div>
+            <div class="stage-top">
+              <div>
+                <div class="figure-label">TDS to deduct</div>
+                <div class="figure" id="tds-figure">₹0</div>
+              </div>
+              <div class="verdict" id="tds-verdict"></div>
+            </div>
+            <div class="split" aria-hidden="true">
+              <svg id="ribbon" viewBox="0 0 600 190" preserveAspectRatio="none">
+                <path class="r-net" /><path class="r-tds" /><path class="r-gst" />
+                <rect class="r-src" x="0" y="0" width="8" height="190" rx="3" />
+              </svg>
+            </div>
+            <dl class="legend" id="tds-legend"></dl>
+            <div id="tds-threshold"></div>
+            <div id="tds-details"></div>
+            <div class="actions">
+              <button class="btn" type="button" id="tds-save">Save to register</button>
+              <button class="btn quiet" type="button" id="tds-copy">Copy summary</button>
+              <button class="btn quiet" type="button" id="tds-print">Print</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <section class="sheet register" id="register" hidden>
+        <div class="register-head">
+          <div><h2>Register</h2><p id="register-total"></p></div>
+          <div class="actions">
+            <button class="btn quiet" type="button" id="register-export">Export CSV</button>
+            <button class="btn quiet" type="button" id="register-clear">Clear register</button>
+          </div>
+        </div>
+        <div class="scroll-x"><table id="register-table"></table></div>
+      </section>
+    </section>
+
+    <!-- Salary -->
+    <section class="panel" id="panel-salary" hidden>
+      <div class="workbench">
+        <form class="sheet composer" id="sal-form" novalidate>
+          <div class="field">
+            <label for="sal-gross">Annual gross salary</label>
+            <div class="money-input big"><span>₹</span><input id="sal-gross" type="number" min="0" step="any" value="1500000" inputmode="decimal" /></div>
+            <small class="words" data-words="sal-gross"></small>
+            <input class="range" id="sal-range" type="range" min="0" max="10000000" step="25000" value="1500000" aria-label="Annual gross salary slider" />
+          </div>
+          <div class="field">
+            <label for="sal-ded">Other deductions (old regime)</label>
+            <div class="money-input"><span>₹</span><input id="sal-ded" type="number" min="0" step="any" value="0" inputmode="decimal" /></div>
+          </div>
+          <fieldset class="field">
+            <legend class="label">Age (old regime slabs)</legend>
+            <div class="segmented">
+              <label><input type="radio" name="sal-age" value="below_60" checked /><span>Below 60</span></label>
+              <label><input type="radio" name="sal-age" value="senior" /><span>60 to 80</span></label>
+              <label><input type="radio" name="sal-age" value="super_senior" /><span>Over 80</span></label>
+            </div>
+          </fieldset>
+        </form>
+        <div class="stage-col">
+          <div class="alert" id="sal-err" role="alert" hidden></div>
+          <div class="regimes" id="sal-regimes" role="radiogroup" aria-label="Tax regime"></div>
+          <article class="sheet stage" id="sal-detail" aria-live="polite"></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interest and late fee -->
+    <section class="panel" id="panel-compliance" hidden>
+      <div class="workbench">
+        <form class="sheet composer" id="comp-form" novalidate>
+          <div class="field">
+            <label for="comp-tds">TDS amount</label>
+            <div class="money-input big"><span>₹</span><input id="comp-tds" type="number" min="0" step="any" value="50000" inputmode="decimal" /></div>
+            <small class="words" data-words="comp-tds"></small>
+          </div>
+          <div class="field"><label for="comp-deductible">Date tax was deductible</label><input id="comp-deductible" type="date" /></div>
+          <div class="row2">
+            <div class="field"><label for="comp-deduction">Date deducted</label><input id="comp-deduction" type="date" /></div>
+            <div class="field"><label for="comp-deposit">Date deposited</label><input id="comp-deposit" type="date" /></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="comp-ret-due">Return due date</label><input id="comp-ret-due" type="date" /><small>Optional.</small></div>
+            <div class="field"><label for="comp-ret-filed">Return filed date</label><input id="comp-ret-filed" type="date" /><small>Optional.</small></div>
+          </div>
+          <div class="switches">
+            <label class="switch"><input id="comp-govt" type="checkbox" /><i></i><span>Government deductor</span></label>
+            <label class="switch"><input id="comp-challan" type="checkbox" /><i></i><span>Challan-cum-statement (30 days)</span></label>
+          </div>
+        </form>
+        <div class="stage-col">
+          <article class="sheet stage" aria-live="polite">
+            <div class="alert" id="comp-err" role="alert" hidden></div>
+            <div id="comp-out"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bulk -->
+    <section class="panel" id="panel-bulk" hidden>
+      <div class="two">
+        <form class="sheet" id="bulk-form" novalidate>
+          <label class="drop" id="drop" for="bulk-file">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+            <strong id="drop-title">Drop your register here</strong>
+            <span id="drop-sub">or click to choose an .xlsx file</span>
+            <input id="bulk-file" type="file" accept=".xlsx" />
+          </label>
+          <div class="actions">
+            <button class="btn" type="submit" id="bulk-btn" disabled>Calculate and download</button>
+            <a class="btn quiet" href="/api/bulk/template">Download blank template</a>
+          </div>
+          <div class="alert" id="bulk-err" role="alert" hidden></div>
+        </form>
+        <article class="sheet" id="bulk-out" aria-live="polite">
+          <h2>What comes back</h2>
+          <ul class="plain">
+            <li>Every row calculated under its section, using 2025 Act codes or legacy ones such as 194C and 194J(b).</li>
+            <li>When a party crosses an annual threshold, earlier untaxed payments are caught up.</li>
+            <li>A <span class="mono">Party_Section_Summary</span> sheet totals tax by party and section.</li>
+            <li>Rows that fail are marked with the reason, so nothing disappears silently.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Identifier check -->
+    <section class="panel" id="panel-validate" hidden>
+      <form class="sheet idcheck" id="val-form" novalidate>
+        <div class="segmented compact">
+          <label><input type="radio" name="val-kind" value="AUTO" checked /><span>Detect</span></label>
+          <label><input type="radio" name="val-kind" value="PAN" /><span>PAN</span></label>
+          <label><input type="radio" name="val-kind" value="TAN" /><span>TAN</span></label>
+          <label><input type="radio" name="val-kind" value="GSTIN" /><span>GSTIN</span></label>
+        </div>
+        <label class="sr-only" for="val-value">Identifier</label>
+        <input id="val-value" class="id-input" type="text" maxlength="15" autocomplete="off" spellcheck="false" placeholder="Type a PAN, TAN or GSTIN" />
+        <div class="tiles" id="val-tiles" aria-hidden="true"></div>
+        <div id="val-out" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- Rate chart -->
+    <section class="panel" id="panel-rules" hidden>
+      <div class="sheet">
+        <div class="filterbar">
+          <label class="sr-only" for="rules-q">Search the rate chart</label>
+          <input id="rules-q" type="text" placeholder="Search by nature of payment or section" autocomplete="off" />
+          <span id="rules-count"></span>
+        </div>
+        <div class="scroll-x"><table class="rules" id="rules-table"></table></div>
+      </div>
+    </section>
+
+    <!-- Rule sync -->
+    <section class="panel" id="panel-sync" hidden>
+      <div class="two">
+        <div class="sheet">
+          <h2>Official portal check</h2>
+          <p class="lede">Reads the Income Tax Department pages. Without AI it compares only the two interest rates; section rates and thresholds are compared when the AI analyzer is on. Changes apply only when you approve them.</p>
+          <label class="switch"><input id="sync-use-ai" type="checkbox" /><i></i><span>Also use the AI analyzer (<span id="ai-badge">checking</span>)</span></label>
+          <div class="actions">
+            <button class="btn" type="button" id="sync-btn">Check portals now</button>
+            <button class="btn good" type="button" id="approve-btn" hidden>Approve and apply changes</button>
+          </div>
+          <div id="sync-status" aria-live="polite"></div>
+          <h3>Tracked sources</h3>
+          <ul class="plain" id="sources-list"></ul>
+        </div>
+        <div class="sheet">
+          <h2>AI circular analyzer</h2>
+          <p class="lede">Connect any OpenAI-compatible endpoint, confirm a model, then paste a circular. A local model can take a few minutes to load the first time.</p>
+          <div class="presets">
+            <button type="button" data-preset="http://localhost:11434/v1">Ollama</button>
+            <button type="button" data-preset="http://localhost:1234/v1">LM Studio</button>
+            <button type="button" data-preset="https://api.openai.com/v1">OpenAI</button>
+            <button type="button" data-preset="https://generativelanguage.googleapis.com/v1beta/openai">Gemini</button>
+          </div>
+          <form id="ai-form" novalidate>
+            <div class="field"><label for="ai-base-url">Base URL</label><input id="ai-base-url" type="text" class="mono" value="http://localhost:11434/v1" autocomplete="off" /></div>
+            <div class="field"><label for="ai-api-key">API key</label><input id="ai-api-key" type="password" class="mono" placeholder="Leave blank for local models" autocomplete="off" /></div>
+            <div class="actions"><button class="btn quiet" type="submit" id="ai-fetch">Fetch models</button></div>
+          </form>
+          <div id="ai-model-step" hidden>
+            <div class="field"><label for="ai-model-select">Model</label><select id="ai-model-select"></select></div>
+            <div class="actions"><button class="btn quiet" type="button" id="ai-ping">Confirm model</button></div>
+          </div>
+          <div id="ai-conn-status"></div>
+          <div class="alert" id="ai-err" role="alert" hidden></div>
+          <div class="field"><label for="ai-source-url">Source URL or circular number</label><input id="ai-source-url" type="text" /></div>
+          <div class="field"><label for="ai-rule-text">Circular or notification text</label><textarea id="ai-rule-text" rows="5"></textarea></div>
+          <div class="actions"><button class="btn" type="button" id="ai-analyze-btn" disabled>Analyze and stage</button></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>Developed by <strong>CA Jyoti Asrani</strong>, MRN 079966. MIT License.</p>
+      <p id="foot-meta">Income-tax Act, 2025</p>
+    </footer>
+  </main>
+
+  <!-- Chhoti screen par result hamesha nazar mein rahe -->
+  <button class="peek" id="peek" type="button" hidden><span>TDS to deduct</span><strong id="peek-value">₹0</strong></button>
+
+  <nav class="bottom-nav" aria-label="Modules, small screens">
+    <a href="#tds" data-tab="tds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7c9 0 9 2 18 2M3 12c9 0 9 6 18 6"/></svg>Pay</a>
+    <a href="#salary" data-tab="salary"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>Salary</a>
+    <a href="#compliance" data-tab="compliance"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Interest</a>
+    <a href="#bulk" data-tab="bulk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM8 12h8M8 16h8"/></svg>Excel</a>
+    <a href="#validate" data-tab="validate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6zM9 12l2 2 4-4"/></svg>ID</a>
+    <a href="#rules" data-tab="rules"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M10 10v9"/></svg>Rates</a>
+    <a href="#sync" data-tab="sync"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v5h-5M4 19v-5h5M5 10a8 8 0 0 1 14-3M19 14a8 8 0 0 1-14 3"/></svg>Sync</a>
+  </nav>
+
+  <dialog class="palette" id="palette" aria-label="Find a section">
+    <input id="palette-q" type="text" placeholder="Nature of payment, 393 code or old section like 194C" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="palette-list" />
+    <ul id="palette-list" role="listbox"></ul>
+    <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> select</span><span><kbd>Esc</kbd> close</span></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p style="padding:2rem">TDSCalci needs JavaScript to calculate.</p></noscript>
+</body>
+</html>

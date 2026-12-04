@@ -1,0 +1,5 @@
+TEST CIRCULAR - NOT A REAL NOTIFICATION. FOR DEMONSTRATING THE ANALYZER ONLY.
+DO NOT PRESS "APPROVE AND APPLY CHANGES" AFTER ANALYZING THIS TEXT.
+
+The rate of TDS under section code 393(1)-6(i) for payee type 'other' (rates.other)
+is changed from 2 percent to 3 percent. No other rate or threshold changes.

@@ -1,0 +1,11 @@
+18:34:02 session 20261203-183402-5dfdcf TDSCalci args=['test']
+18:34:02 == Getting ready
+18:34:02 [ OK ] Python 3.12.10 in .venv (.venv)
+18:34:02 [ OK ] dependencies up to date
+18:34:02 action test 
+18:34:02 preflight: ok
+18:34:02 [ OK ] preflight passed
+18:34:02 run id 20261203-183402-d2295a
+18:34:02 == Tests: offline only (live tests: test --all)
+18:34:02 $ F:\Carrer\Projects\TDSCalci\.venv\Scripts\python.exe -m pytest -q -m not live
+18:34:04 exit 0 after 2.3s

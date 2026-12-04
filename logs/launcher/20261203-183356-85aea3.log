@@ -1,0 +1,15 @@
+18:33:56 session 20261203-183356-85aea3 TDSCalci args=['diagnose']
+18:33:56 == Getting ready
+18:33:56 [ OK ] Python 3.12.10 in .venv (.venv)
+18:33:56 [HEAL] dependencies: install not recorded yet
+18:33:56 [HEAL] installing pinned versions from requirements.lock
+18:33:56 $ F:\Carrer\Projects\TDSCalci\.venv\Scripts\python.exe -m pip install --disable-pip-version-check -q -r F:\Carrer\Projects\TDSCalci\requirements.lock
+18:33:59 [HEAL] checking requirements.txt
+18:33:59 $ F:\Carrer\Projects\TDSCalci\.venv\Scripts\python.exe -m pip install --disable-pip-version-check -q -r F:\Carrer\Projects\TDSCalci\requirements.txt
+18:34:01 [ OK ] dependencies installed
+18:34:01 action diagnose 
+18:34:01 == Diagnose
+18:34:01 [ OK ] dependencies up to date
+18:34:01 preflight: ok
+18:34:01 [ OK ] preflight passed
+18:34:01 exit 0 after 0.1s

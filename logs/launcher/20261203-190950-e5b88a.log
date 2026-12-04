@@ -1,0 +1,12 @@
+19:09:50 session 20261203-190950-e5b88a TDSCalci args=[]
+19:09:50 == Getting ready
+19:09:50 [ OK ] Python 3.12.10 in .venv (.venv)
+19:09:50 [ OK ] dependencies up to date
+19:09:52 action run 
+19:09:54 preflight: ok
+19:09:54 [ OK ] preflight passed
+19:09:54 run id 20261203-190954-f52382
+19:09:54 == Serving TDSCalci at http://127.0.0.1:8000  (Ctrl+C to stop)
+19:09:54 $ F:\Carrer\Projects\TDSCalci\.venv\Scripts\python.exe -m tds_calci.cli serve --host 127.0.0.1 --port 8000
+19:19:34 [INFO] stopping (Ctrl+C)
+19:19:34 exit 0 after 581.9s

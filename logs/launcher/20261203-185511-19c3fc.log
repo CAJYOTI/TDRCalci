@@ -1,0 +1,10 @@
+18:55:11 session 20261203-185511-19c3fc TDSCalci args=['diagnose']
+18:55:11 == Getting ready
+18:55:11 [ OK ] Python 3.12.10 in .venv (.venv)
+18:55:11 [ OK ] dependencies up to date
+18:55:11 action diagnose 
+18:55:11 == Diagnose
+18:55:11 [ OK ] dependencies up to date
+18:55:11 preflight: ok
+18:55:11 [ OK ] preflight passed
+18:55:11 exit 0 after 0.1s
