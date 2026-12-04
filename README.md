@@ -12,26 +12,16 @@ the **Income-tax Act, 2025** (effective 1 April 2026) and the **Income-tax Rules
 ▶ **[Watch the demo on YouTube](https://youtu.be/5rR3XJkzeS4)**
 
 ## Screenshots
-
-|     |     |
+| | |
 | --- | --- |
-| ![Nonsalary TDS with split chart](<img width="1280" height="1120" alt="01-payment" src="https://github.com/user-attachments/assets/f97a1559-a785-436e-9c9b-5f1fad323072" />
-) | ![Section search](<img width="1280" height="900" alt="02-search" src="https://github.com/user-attachments/assets/b6bb7390-001b-48ee-9327-b5431f689236" />
-) |
+| <img width="1280" height="1120" alt="01-payment" src="https://github.com/user-attachments/assets/f97a1559-a785-436e-9c9b-5f1fad323072" /> | <img width="1280" height="900" alt="02-search" src="https://github.com/user-attachments/assets/b6bb7390-001b-48ee-9327-b5431f689236" /> |
 | **TDS on a payment.** The chart splits one payment into the payee's share, the tax and GST. | **Find any section.** Press `Ctrl K` and type a name or an old section number. |
-| ![Salary regimes](<img width="1280" height="1160" alt="06-salary" src="https://github.com/user-attachments/assets/18533a17-56cc-4602-8434-d0ebd8d2ffda" />
-) | ![Interest and late fee](<img width="1280" height="959" alt="07-interest" src="https://github.com/user-attachments/assets/f894f13c-fc43-400b-95da-ef17d1299ceb" />
-) |
+| <img width="1280" height="1160" alt="06-salary" src="https://github.com/user-attachments/assets/18533a17-56cc-4602-8434-d0ebd8d2ffda" /> | <img width="1280" height="959" alt="07-interest" src="https://github.com/user-attachments/assets/f894f13c-fc43-400b-95da-ef17d1299ceb" /> |
 | **Salary TDS.** New and old regimes side by side, with the cheaper one flagged. | **Interest and late fee.** Timeline of due dates and the cost of each delay. |
-| ![Bulk Excel result](<img width="1280" height="724" alt="09-bulk-result" src="https://github.com/user-attachments/assets/1157692e-db74-47e2-97f2-7ed22e138c77" />
-) | ![PAN and GSTIN check](<img width="1280" height="790" alt="10-id-check" src="https://github.com/user-attachments/assets/723e053a-f6a8-41fc-a0bd-072d788c8210" />
-) |
+| <img width="1280" height="724" alt="09-bulk-result" src="https://github.com/user-attachments/assets/1157692e-db74-47e2-97f2-7ed22e138c77" /> | <img width="1280" height="790" alt="10-id-check" src="https://github.com/user-attachments/assets/723e053a-f6a8-41fc-a0bd-072d788c8210" /> |
 | **Bulk Excel.** Calculates a whole register and downloads the workbook. | **PAN, TAN and GSTIN.** Checks format, state and checksum as you type. |
-| ![Rate chart](<img width="1280" height="748" alt="11-rate-chart" src="https://github.com/user-attachments/assets/d2b43e41-819c-4228-8746-4793d98e7073" />
-) | ![Rule sync with AI](<img width="1280" height="1377" alt="14-ai-result" src="https://github.com/user-attachments/assets/1c4ad359-652c-4511-9aed-9bd711e30ab7" />
-) |
+| <img width="1280" height="748" alt="11-rate-chart" src="https://github.com/user-attachments/assets/d2b43e41-819c-4228-8746-4793d98e7073" /> | <img width="1280" height="1377" alt="14-ai-result" src="https://github.com/user-attachments/assets/1c4ad359-652c-4511-9aed-9bd711e30ab7" /> |
 | **Rate chart.** Every rate and threshold, with its official source. | **Rule sync.** Official portal check; AI proposals wait for your approval. |
-
 ## Features
 
 - **Non-salary TDS (Section 393):** residents, non-residents and winnings, with legacy 1961 Act codes
